@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>कर्नाटक बनाम लद्दाख: एक तुलना</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for aesthetic appeal */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Noto+Sans+Devanagari:wght@100..900&display=swap');
+        
+        body {
+            font-family: 'Noto Sans Devanागari', 'Inter', sans-serif;
+            background-color: #f7f9fb;
+        }
+        .section-icon {
+            font-size: 2.5rem;
+            line-height: 1;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        karnataka: '#4f46e5', /* Indigo */
+                        ladakh: '#1e3a8a',    /* Darker Blue */
+                        karnatakaBg: '#eef2ff', /* Light Indigo */
+                        ladakhBg: '#eff6ff',   /* Lighter Blue */
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- Header Section -->
+    <header class="text-center mb-12 bg-white p-6 rounded-xl shadow-lg">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-gray-800 mb-2">
+            कर्नाटक 🆚 लद्दाख
+        </h1>
+        <p class="text-xl text-gray-600">
+            भारत के दो विपरीत क्षेत्रों की एक विस्तृत तुलना
+        </p>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="space-y-10">
+
+        <!-- Function to generate comparison cards -->
+        <script>
+            function createComparisonSection(title, icon, karnatakaContent, ladakhContent) {
+                return `
+                <section class="bg-white p-6 md:p-8 rounded-2xl shadow-xl border-t-4 border-indigo-500">
+                    <!-- Section Title -->
+                    <h2 class="text-3xl font-bold text-gray-900 mb-6 flex items-center justify-center text-center">
+                        <span class="section-icon mr-3">${icon}</span>
+                        ${title}
+                    </h2>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+                        
+                        <!-- Karnataka Card -->
+                        <div class="p-6 rounded-xl bg-karnatakaBg border-l-4 border-karnataka shadow-md">
+                            <h3 class="text-2xl font-semibold text-karnataka mb-3 flex items-center">
+                                <span class="mr-2">💻</span> कर्नाटक (Karnataka)
+                            </h3>
+                            <div class="text-gray-700 space-y-3">
+                                ${karnatakaContent}
+                            </div>
+                        </div>
+                        
+                        <!-- Ladakh Card -->
+                        <div class="p-6 rounded-xl bg-ladakhBg border-l-4 border-ladakh shadow-md">
+                            <h3 class="text-2xl font-semibold text-ladakh mb-3 flex items-center">
+                                <span class="mr-2">🏔️</span> लद्दाख (Ladakh)
+                            </h3>
+                            <div class="text-gray-700 space-y-3">
+                                ${ladakhContent}
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                `;
+            }
+            
+            // Content for the sections (using the provided Hindi text exactly)
+            const sections = [
+                {
+                    title: "महत्वपूर्ण तथ्य",
+                    icon: "⭐",
+                    karnataka: `
+                        <ul class="list-disc ml-5 space-y-1">
+                            <li>कर्नाटक की राजधानी बेंगलुरु (बैंगलोर) है, जिसे "भारत की सिलिकॉन वैली" के नाम से जाना जाता है।</li>
+                            <li>कर्नाटक एक प्रमुख आईटी और प्रौद्योगिकी केंद्र है, जहाँ इंफोसिस और विप्रो जैसी कंपनियों के मुख्यालय स्थित हैं।</li>
+                            <li>कर्नाटक की जनसंख्या लगभग 6.8 करोड़ है।</li>
+                            <li>राज्य की प्रमुख नदियों में कृष्णा, कावेरी और तुंगभद्रा शामिल हैं।</li>
+                            <li>कर्नाटक कॉफ़ी, रेशम और चंदन का प्रमुख उत्पादक है।</li>
+                        </ul>
+                    `,
+                    ladakh: `
+                        <ul class="list-disc ml-5 space-y-1">
+                            <li>लद्दाख अक्टूबर 2019 में केंद्र शासित प्रदेश बना; इससे पहले, यह जम्मू और कश्मीर का हिस्सा था।</li>
+                            <li>लद्दाख समुद्र तल से 2,750 से 7,672 मीटर की ऊँचाई पर स्थित एक ठंडा रेगिस्तानी क्षेत्र है।</li>
+                            <li>लद्दाख की जनसंख्या लगभग 2.74 लाख है।</li>
+                            <li>लद्दाख अपने अनोखे वन्यजीवों के लिए लोकप्रिय है, जिनमें नुब्रा घाटी में पाए जाने वाले हिम तेंदुए और बैक्ट्रियन ऊँट शामिल हैं।</li>
+                        </ul>
+                    `
+                },
+                {
+                    title: "भाषाएँ",
+                    icon: "🗣️",
+                    karnataka: `
+                        <p>कर्नाटक की मुख्य भाषा <strong>कन्नड़</strong> है।</p>
+                    `,
+                    ladakh: `
+                        <p>लद्दाख की मुख्य भाषाएँ <strong>लद्दाखी, तिब्बती, अंग्रेज़ी और हिंदी</strong> हैं।</p>
+                    `
+                },
+                {
+                    title: "सांस्कृतिक इतिहास और त्यौहार",
+                    icon: "🎉",
+                    karnataka: `
+                        <p>कर्नाटक का इतिहास समृद्ध है और यह विजयनगर, चालुक्य और होयसल जैसे प्राचीन साम्राज्यों का केंद्र रहा है। यह राज्य हम्पी और पट्टाडकल जैसे यूनेस्को विश्व धरोहर स्थलों के लिए प्रसिद्ध है।</p>
+                        <ul class="list-disc ml-5 space-y-1 mt-2">
+                            <li><strong>दशहरा:</strong> कर्नाटक का सबसे भव्य त्यौहार है और इसे मैसूर में शाही जुलूस, महल की सजावट और सांस्कृतिक कार्यक्रमों के साथ मनाया जाता है।</li>
+                            <li><strong>उगादी:</strong> कन्नड़ नव वर्ष है, जिसे पारंपरिक अनुष्ठानों और उगादी पचड़ी जैसे विशेष व्यंजनों के साथ मनाया जाता है।</li>
+                            <li><strong>वर महालक्ष्मी व्रत:</strong> एक ऐसा त्यौहार है जिसमें महिलाएँ देवी लक्ष्मी की पूजा करती हैं और समृद्धि के लिए उपवास और प्रार्थना करती हैं।</li>
+                        </ul>
+                    `,
+                    ladakh: `
+                        <ul class="list-disc ml-5 space-y-1">
+                            <li><strong>हेमिस त्यौहार:</strong> लद्दाख का सबसे बड़ा और सबसे प्रसिद्ध बौद्ध त्यौहार है, जिसे हेमिस मठ में मुखौटा नृत्य और आध्यात्मिक अनुष्ठानों के साथ मनाया जाता है।</li>
+                            <li><strong>सिंधु दर्शन महोत्सव:</strong> सिंधु नदी के सम्मान और सांप्रदायिक सद्भाव को बढ़ावा देने के लिए नदी के तट पर आयोजित किया जाता है।</li>
+                            <li><strong>फ्यांग महोत्सव:</strong> फ्यांग मठ में भिक्षुओं द्वारा किए जाने वाले नाटकीय मुखौटा नृत्यों के साथ मनाया जाता है।</li>
+                        </ul>
+                    `
+                },
+                {
+                    title: "भोजन",
+                    icon: "🍜",
+                    karnataka: `
+                        <ul class="list-disc ml-5 space-y-1">
+                            <li><strong>बीसी बेले बाथ:</strong> एक मसालेदार चावल का व्यंजन है जो दाल, सब्जियों और विशेष मसालों से बनाया जाता है।</li>
+                            <li><strong>मैसूर मसाला डोसा:</strong> मसालेदार आलू मसाला से भरा एक लोकप्रिय कुरकुरा चावल-दाल क्रेप है।</li>
+                        </ul>
+                    `,
+                    ladakh: `
+                        <ul class="list-disc ml-5 space-y-1">
+                            <li><strong>थुकपा:</strong> सब्जियों और तिब्बती मसालों से बना एक हार्दिक नूडल सूप है, जो ठंडे मौसम के लिए आदर्श है।</li>
+                            <li><strong>मोमो:</strong> उबले हुए या तले हुए पकौड़े होते हैं जिन्हें सब्जियों या मांस से भरा जाता है और मिर्च की चटनी के साथ परोसा जाता है।</li>
+                        </ul>
+                    `
+                },
+                {
+                    title: "वस्त्र",
+                    icon: "👚",
+                    karnataka: `
+                        <ul class="list-disc ml-5 space-y-1">
+                            <li><strong>मैसूर सिल्क साड़ी:</strong> एक सुंदर साड़ी है जो रेशम से बनी होती है और विशेष अवसरों पर महिलाओं द्वारा पहनी जाती है।</li>
+                            <li><strong>पंचे या धोती:</strong> पुरुषों के लिए एक पारंपरिक सफेद सूती वस्त्र है, जिसे अक्सर अंगवस्त्रम के साथ पहना जाता है।</li>
+                        </ul>
+                    `,
+                    ladakh: `
+                        <ul class="list-disc ml-5 space-y-1">
+                            <li><strong>गोंचा:</strong> एक लंबा ऊनी वस्त्र है जिसे पुरुष और महिलाएँ दोनों पहनते हैं और लद्दाख की ठंडी जलवायु में गर्म रखने के लिए इसे एक पट्टे से बाँधा जाता है।</li>
+                            <li><strong>पेराक:</strong> लद्दाखी महिलाओं द्वारा पहना जाने वाला एक अनोखा सिर का वस्त्र है, जिसे फ़िरोज़ा पत्थरों और चाँदी के आभूषणों से सजाया जाता है जो प्रतिष्ठा और विरासत का प्रतीक हैं।</li>
+                        </ul>
+                    `
+                },
+                {
+                    title: "पर्यटन स्थल",
+                    icon: "🗺️",
+                    karnataka: `
+                        <ul class="list-disc ml-5 space-y-1">
+                            <li><strong>हम्पी:</strong> एक यूनेस्को विश्व धरोहर स्थल है जो विजयनगर साम्राज्य के खंडहरों, मंदिरों और प्राचीन स्मारकों के लिए जाना जाता है।</li>
+                            <li><strong>मैसूर पैलेस:</strong> भारत के सबसे भव्य शाही निवासों में से एक है और दशहरा समारोहों का केंद्र है, जहाँ प्रभावशाली वास्तुकला का प्रदर्शन किया जाता है।</li>
+                            <li><strong>कूर्ग (कोडगु):</strong> एक सुरम्य हिल स्टेशन है जो कॉफ़ी बागानों, प्राकृतिक सुंदरता और साहसिक खेलों के लिए प्रसिद्ध है।</li>
+                        </ul>
+                    `,
+                    ladakh: `
+                        <ul class="list-disc ml-5 space-y-1">
+                            <li><strong>पैंगोंग झील:</strong> एक ऊँचाई पर स्थित झील है जिसका साफ़ नीला पानी तिब्बत तक फैला है और अपने मनमोहक दृश्यों के लिए प्रसिद्ध है।</li>
+                            <li><strong>लेह पैलेस:</strong> लेह के ऊपर स्थित एक 17वीं सदी का महल है, जो अपने इतिहास और मनोरम दृश्यों के लिए जाना जाता है।</li>
+                            <li><strong>हेमिस मठ:</strong> लद्दाख का सबसे बड़ा और सबसे धनी बौद्ध मठ है, जो अपने त्योहारों और प्राचीन कलाकृतियों के लिए प्रसिद्ध है।</li>
+                        </ul>
+                    `
+                },
+                {
+                    title: "खेल",
+                    icon: "🏅",
+                    karnataka: `
+                        <ul class="list-disc ml-5 space-y-1">
+                            <li><strong>लागोरी (सात पत्थर):</strong> एक बाहरी खेल है जिसमें खिलाड़ी गेंद से पत्थरों के ढेर को गिराते हैं और टैग लगने से बचते हुए उन्हें फिर से बनाने की कोशिश करते हैं।</li>
+                            <li><strong>चौका बारा:</strong> लूडो जैसा एक पारंपरिक बोर्ड गेम है, जिसे सीपियों या पासों से खेला जाता है।</li>
+                        </ul>
+                    `,
+                    ladakh: `
+                        <ul class="list-disc ml-5 space-y-1">
+                            <li><strong>आइस हॉकी:</strong> सर्दियों के दौरान लद्दाख में लोकप्रिय है और जमी हुई झीलों पर खेली जाती है, जहाँ भारत में सबसे ऊँची आइस हॉकी प्रतियोगिताएँ होती हैं।</li>
+                            <li><strong>तीरंदाजी:</strong> लद्दाख का एक महत्वपूर्ण खेल है, जो पारंपरिक धनुषों से खुले मैदानों और स्थानीय त्योहारों के दौरान खेला जाता है।</li>
+                        </ul>
+                    `
+                }
+            ];
+
+            window.onload = function() {
+                const mainContainer = document.querySelector('main');
+                sections.forEach(section => {
+                    const html = createComparisonSection(
+                        section.title,
+                        section.icon,
+                        section.karnataka,
+                        section.ladakh
+                    );
+                    mainContainer.insertAdjacentHTML('beforeend', html);
+                });
+            };
+        </script>
+        
+        <!-- The content will be dynamically inserted here by JavaScript -->
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center mt-12 py-4 text-gray-500 text-sm border-t border-gray-200">
+        यह तुलनात्मक जानकारी उपयोगकर्ता द्वारा प्रदान की गई सामग्री पर आधारित है。
+    </footer>
+
+</body>
+</html>
